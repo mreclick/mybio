@@ -1,43 +1,4 @@
-# Dependencies
-node_modules/
-.pnp
-.pnp.js
-
-# Build output
-dist/
-dist-ssr/
-build/
-.vite/
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Editor / OS
-.vscode/*
-!.vscode/extensions.json
-.idea/
+﻿legacy/node_modules/
 .DS_Store
 Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# Env files (never commit secrets)
-.env
-.env.local
-.env.*.local
-
-# Local music — МP3 лежат в репозитории, чтобы играть прямо на сайте.
-# Если треки слишком большие (лимит GitHub — 100 МБ на файл),
-# раскомментируй правила ниже и тогда файлы не будут залиты на GitHub.
-# public/music/*.mp3
-# public/music/*.flac
-# public/music/*.ogg
-# public/music/*.wav

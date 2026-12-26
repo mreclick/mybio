@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mreclick — projects</title>
+    <meta name="description" content="mreclick — native tools, utilities and experiments. All projects in one place." />
+    <meta name="theme-color" content="#3b7ded" />
+    <meta name="sg-api" content="https://screenglass-api.ccvcvcvcv490.workers.dev" />
+    <link rel="icon" type="image/png" href="https://github.com/mreclick.png" />
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#home" aria-label="mreclick home">
+        <img class="brand-avatar" src="https://github.com/mreclick.png" width="32" height="32" alt="" />
+        <span>mreclick</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="tabs" id="tabs" aria-label="Primary">
+        <a href="#home" data-tab="home" class="active">Home</a>
+        <a href="#projects" data-tab="projects">Projects</a>
+        <a href="#about" data-tab="about">About</a>
+        <a href="#contact" data-tab="contact">Contact</a>
+      </nav>
+      <div class="nav-auth" id="nav-auth">
+        <a class="btn small ghost nav-gh" href="https://github.com/mreclick" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero section">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">
+            <span class="dot"></span>
+            Developer · Vladivostok, Russia · UTC+10
+          </span>
+          <h1 class="hero-title reveal" data-delay="1">mreclick</h1>
+          <p class="tagline reveal" data-delay="2">Small tools. Real problems. Clean code.</p>
+          <p class="lead reveal" data-delay="3">
+            I build native utilities and open-source tools that stay out of the way —
+            from a cross-platform screenshot translator to Windows network fix scripts.
+            Everything here is made to solve an actual annoyance.
+          </p>
+          <div class="hero-actions reveal" data-delay="4">
+            <a class="btn primary" href="#projects">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2H18.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/></svg>
+              See projects
+            </a>
+            <a class="btn ghost" href="https://github.com/mreclick" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub profile
+            </a>
+            <a class="btn ghost" href="#contact">Contact me</a>
+          </div>
+          <ul class="hero-meta reveal" data-delay="5">
+            <li><strong id="stat-repos">8</strong> public repos</li>
+            <li><strong>Rust</strong> &amp; scripts</li>
+            <li>Open source</li>
+          </ul>
+        </div>
+
+        <div class="hero-art reveal" data-delay="3">
+          <div class="art-glow" aria-hidden="true"></div>
+          <div class="profile-card" data-tilt>
+            <div class="profile-card-top">
+              <img class="profile-avatar" src="https://github.com/mreclick.png" alt="mreclick avatar" width="120" height="120" />
+              <div class="profile-id">
+                <span class="profile-name">mreclick</span>
+                <span class="profile-handle">@mreclick</span>
+              </div>
+            </div>
+            <p class="profile-bio">Building small native tools that stay out of the way.</p>
+            <div class="profile-pills">
+              <span class="pill">Rust</span>
+              <span class="pill">Tauri</span>
+              <span class="pill">Windows</span>
+              <span class="pill">Open source</span>
+            </div>
+            <div class="profile-stats">
+              <div class="pstat"><strong>8</strong><span>repos</span></div>
+              <div class="pstat"><strong>7</strong><span>stars</span></div>
+              <div class="pstat"><strong>UTC+10</strong><span>Vladivostok</span></div>
+            </div>
+            <a class="btn primary profile-btn" href="https://github.com/mreclick" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              Open GitHub
+            </a>
+          </div>
+          <div class="float-note float-note-a" aria-hidden="true">
+            <span class="fn-label">focus</span>
+            <strong>native tools</strong>
+          </div>
+          <div class="float-note float-note-b" aria-hidden="true">
+            <span class="fn-label">built with</span>
+            <strong>Rust + care</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Highlighted</span>
+          <h2>Featured project</h2>
+          <p>The one I'm actively building — a native screenshot tool with OCR and translation.</p>
+        </div>
+        <article class="featured-card reveal" data-delay="1">
+          <div class="featured-visual">
+            <div class="featured-window">
+              <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">ScreenGlass</span>
+              </div>
+              <div class="featured-art">
+                <img class="featured-logo" src="assets/logo.png" alt="ScreenGlass logo" width="120" height="120" />
+                <div class="featured-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="featured-copy">
+            <div class="repo-badges"><span class="badge badge-featured">Featured</span><span class="badge">Rust</span><span class="badge">Tauri v2</span></div>
+            <h3>ScreenGlass</h3>
+            <p class="featured-lead">Fast cross-platform screenshot, OCR and translation desktop application built with Rust and Tauri.</p>
+            <ul class="check-list">
+              <li><span class="check"></span><span>Region capture, annotations and blur.</span></li>
+              <li><span class="check"></span><span>Offline OCR for 13 languages.</span></li>
+              <li><span class="check"></span><span>Translation painted right over the screenshot.</span></li>
+              <li><span class="check"></span><span>Windows, macOS and Linux.</span></li>
+            </ul>
+            <div class="repo-actions">
+              <a class="btn primary" href="https://github.com/mreclick/ScreenGlass" target="_blank" rel="noopener">View repository</a>
+              <a class="btn ghost" href="https://mreclick.github.io/ScreenGlass/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">All repositories</span>
+          <h2>Projects</h2>
+          <p>Everything I ship to GitHub — tools, experiments and forks I tinker with.</p>
+        </div>
+        <div class="projects-toolbar reveal" data-delay="1">
+          <label class="search-wrap" for="repo-search">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 3.8 3.8"/></svg>
+            <input id="repo-search" type="search" placeholder="Search projects..." autocomplete="off" />
+          </label>
+          <div class="filter-row" id="filter-row">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="source" type="button">Source</button>
+            <button class="filter-btn" data-filter="fork" type="button">Forks</button>
+          </div>
+        </div>
+        <div class="repo-grid" id="repo-grid">
+
+        <article class="repo-card reveal" data-name="zapret-spotify-ipfinder" data-lang="batchfile" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/zapret-spotify-ipfinder" target="_blank" rel="noopener">zapret-spotify-ipfinder</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">Windows bat tool to find Spotify-related IP ranges for zapret configs.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#C1F12E"></span>Batchfile</span>
+            <span class="meta-item" title="Stars"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>7</span>
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/zapret-spotify-ipfinder" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="zapret-roblox-fixer" data-lang="batchfile" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/zapret-roblox-fixer" target="_blank" rel="noopener">zapret-roblox-fixer</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">Windows bat script to auto-fix Roblox images when using zapret (DNS + domain checks)</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#C1F12E"></span>Batchfile</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/zapret-roblox-fixer" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="screenglass" data-lang="rust" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/ScreenGlass" target="_blank" rel="noopener">ScreenGlass</a></h3>
+            </div>
+            <div class="repo-badges"><span class="badge badge-featured">Featured</span></div>
+          </div>
+          <p class="repo-desc">Fast cross-platform screenshot, OCR and translation desktop application built with Rust and Tauri.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#dea584"></span>Rust</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/ScreenGlass" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="mybio" data-lang="javascript" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/mybio" target="_blank" rel="noopener">mybio</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">Personal portfolio / bio website.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#f1e05a"></span>JavaScript</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/mybio" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="horizon-worldmap" data-lang="rust" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/Horizon-WorldMap" target="_blank" rel="noopener">Horizon-WorldMap</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">A native Rust client-side World Map for Horizon Minecraft* — *based on the files of Xaero&#x27;s World Map by: thexaero</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#dea584"></span>Rust</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/Horizon-WorldMap" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="mreclick" data-lang="project" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/mreclick" target="_blank" rel="noopener">mreclick</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">Profile repository for my GitHub page.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#8aa4c7"></span>Project</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/mreclick" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="horizon-shaders" data-lang="project" data-fork="false">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/Horizon-Shaders" target="_blank" rel="noopener">Horizon-Shaders</a></h3>
+            </div>
+            <div class="repo-badges"></div>
+          </div>
+          <p class="repo-desc">Shaders pack/project for Horizon Minecraft.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#8aa4c7"></span>Project</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/Horizon-Shaders" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+
+        <article class="repo-card reveal" data-name="rustify-reworked" data-lang="rust" data-fork="true">
+          <div class="repo-top">
+            <div class="repo-name-row">
+              <svg class="repo-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+              <h3><a href="https://github.com/mreclick/Rustify-Reworked" target="_blank" rel="noopener">Rustify-Reworked</a></h3>
+            </div>
+            <div class="repo-badges"><span class="badge badge-fork">Fork</span></div>
+          </div>
+          <p class="repo-desc">Spotify without the browser tax: a low-memory native Windows shell for the official Spotify Web Player. Unofficial.</p>
+          <div class="repo-topics"></div>
+          <div class="repo-meta">
+            <span class="meta-item"><span class="lang-dot" style="--lang:#dea584"></span>Rust</span>
+            
+          </div>
+          <div class="repo-actions">
+            <a class="btn small primary" href="https://github.com/mreclick/Rustify-Reworked" target="_blank" rel="noopener">Open repo</a>
+            
+          </div>
+        </article>
+        </div>
+        <p class="empty-state hidden" id="empty-state">No projects match this filter.</p>
+      </section>
+
+      <section id="about" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">A bit about me</span>
+          <h2>About</h2>
+        </div>
+        <div class="about-grid">
+          <article class="about-card reveal" data-delay="1">
+            <div class="creator-avatar">
+              <img src="https://github.com/mreclick.png" alt="mreclick avatar" width="96" height="96" />
+              <span class="creator-ring" aria-hidden="true"></span>
+            </div>
+            <div class="creator-copy">
+              <h3>mreclick</h3>
+              <span class="creator-role">Developer · Vladivostok, Russia · UTC+10</span>
+              <p>I build small native tools that stay out of the way. Most of my projects start from a personal annoyance — then I turn the fix into something others can use. I like Rust, clean UI, and software that respects your machine.</p>
+              <div class="creator-links">
+                <a class="btn small ghost" href="https://github.com/mreclick" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                  GitHub / mreclick
+                </a>
+                <a class="btn small ghost" href="#contact">Send a message</a>
+              </div>
+            </div>
+          </article>
+          <div class="about-side">
+            <article class="mini-card reveal" data-delay="2">
+              <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10"/></svg></span>
+              <div><h3>What I build</h3><p>Desktop utilities, Windows scripts, and small open-source tools with practical value.</p></div>
+            </article>
+            <article class="mini-card reveal" data-delay="3">
+              <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.1 7.7 7.5 9 4.4-1.3 7.5-4.4 7.5-9V6L12 3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span>
+              <div><h3>How I build</h3><p>Native first, no bloat, no telemetry. If it can run locally, it should.</p></div>
+            </article>
+            <article class="mini-card reveal" data-delay="4">
+              <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></span>
+              <div><h3>Where</h3><p>Vladivostok, Russia (UTC+10). Usually building something useful after midnight.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Get in touch</span>
+          <h2>Contact</h2>
+          <p>Write a message about a project, a bug, or an idea. I read everything.</p>
+        </div>
+        <div class="contact-layout">
+          <article class="contact-card reveal" data-delay="1">
+            <div class="contact-card-head">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="m5 7 7 6 7-6"/></svg></span>
+              <div>
+                <h3>Send a message</h3>
+                <p class="muted" id="contact-hint">Sign in with GitHub to send a message. I can reply inside this page.</p>
+              </div>
+            </div>
+            <div class="compose-form" id="compose">
+              <label class="field-label" for="msg-subject">Subject</label>
+              <input id="msg-subject" class="field" type="text" maxlength="120" placeholder="Bug, idea, question..." autocomplete="off" />
+              <label class="field-label" for="msg-body">Message</label>
+              <textarea id="msg-body" class="field" rows="5" maxlength="4000" placeholder="Write your message..."></textarea>
+              <div class="form-row">
+                <span class="char-count" id="char-count">0 / 4000</span>
+                <button class="btn primary" id="btn-send" type="button">Send message</button>
+              </div>
+            </div>
+            <div class="signin-gate" id="signin-gate">
+              <p>Sign in with GitHub so I know who I'm talking to. No email required.</p>
+              <button class="btn primary" id="btn-signin-2" type="button">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                Sign in with GitHub
+              </button>
+              <span class="muted tiny">Works with the same backend as ScreenGlass (GitHub OAuth via Worker).</span>
+            </div>
+          </article>
+          <article class="inbox-card reveal" data-delay="2" id="inbox-card">
+            <div class="inbox-head">
+              <div>
+                <h3>Inbox</h3>
+                <p class="muted" id="inbox-sub">Your messages to mreclick appear here.</p>
+              </div>
+              <div class="inbox-actions">
+                <span class="unread-pill" id="inbox-unread">0 unread</span>
+                <button class="btn small ghost" id="btn-mark-read" type="button">Mark all read</button>
+                <button class="btn small ghost" id="btn-inbox-refresh" type="button">Refresh</button>
+              </div>
+            </div>
+            <div class="inbox-list" id="inbox-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <img src="https://github.com/mreclick.png" width="24" height="24" alt="" style="border-radius:50%" />
+        <span>mreclick</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/mreclick" target="_blank" rel="noopener">GitHub</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">© <span id="year">2026</span> mreclick · Built with care · Open source</p>
+    </footer>
+
+    <div class="toast-host" id="toasts" aria-live="polite"></div>
+    <script src="app.js?v=1"></script>
+  </body>
+</html>

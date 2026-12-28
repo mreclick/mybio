@@ -1927,6 +1927,7 @@ main {
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
 }
+.featured-card + .featured-card { margin-top: 24px; }
 .featured-window { border-radius: 24px; border: 1px solid var(--line); background: rgba(247,250,255,0.9); overflow: hidden; min-height: 100%; }
 .window-bar { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.7); }
 .window-dots { display: flex; gap: 7px; }

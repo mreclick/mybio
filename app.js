@@ -1,4 +1,4 @@
-﻿/* mreclick portfolio — interactions, filters, GitHub sign-in/messages. */
+/* mreclick portfolio — interactions, filters, GitHub sign-in/messages. */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -7,6 +7,7 @@
   const API_META = document.querySelector('meta[name="sg-api"]');
   const API_BASE = STATIC_HOST && API_META ? String(API_META.getAttribute("content") || "").replace(/\/+$/, "") : "";
   const CAN_API = (!STATIC_HOST || Boolean(API_BASE)) && !LOCAL_PREVIEW;
+  const OAUTH_RETURN = "https://mreclick.github.io/ScreenGlass/";
   const TOKEN_KEY = "sg_token";
   const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; } };
   const setToken = (token) => { try { if (token) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY); } catch (_) {} };
@@ -171,7 +172,7 @@
     const signed = Boolean(currentUser);
     compose.classList.toggle("hidden", !signed);
     gate.classList.toggle("hidden", signed);
-    hint.textContent = signed ? `Signed in as @${currentUser.login}. I can reply right here.` : "Sign in with GitHub to send a message. I can reply inside this page.";
+    hint.textContent = signed ? `Signed in as @${currentUser.login}. Your message goes straight to mreclick's inbox.` : "Sign in with GitHub to send a message. It goes straight to mreclick's inbox.";
     inboxSub.textContent = signed ? (currentUser.isOwner ? "Messages from visitors." : "Your messages to mreclick appear here.") : "Sign in to see your messages.";
   }
 
@@ -180,22 +181,19 @@
 
   function renderInbox() {
     const items = inboxData || [];
-    const unread = items.filter((m) => !m.read_by_owner && currentUser && currentUser.isOwner ? true : (!m.read_by_user && currentUser && !currentUser.isOwner)).length;
-    // simpler: count based on role
     let count = 0;
     items.forEach((m) => { if (currentUser && currentUser.isOwner && !m.read_by_owner) count++; if (currentUser && !currentUser.isOwner && !m.read_by_user) count++; });
     unreadPill.textContent = `${count} unread`;
     unreadPill.classList.toggle("hidden", !currentUser);
+    const markReadBtn = $("btn-mark-read");
+    if (markReadBtn) markReadBtn.classList.toggle("hidden", !(currentUser && currentUser.isOwner));
 
     if (!currentUser) { inboxList.innerHTML = `<div class="inbox-empty">Sign in to send a message and see replies here.</div>`; return; }
     if (!items.length) { inboxList.innerHTML = `<div class="inbox-empty">No messages yet.</div>`; return; }
     inboxList.innerHTML = items.map((m) => {
       const replies = (m.replies || []).map((r) => `<div class="reply"><div class="reply-head"><strong>@${esc(r.author_login)}</strong><span>${esc(fmtDate(r.created_at))}</span></div><div class="reply-body">${esc(r.body)}</div></div>`).join("");
-      const replyBox = currentUser && currentUser.isOwner ? `
-        <div class="reply-compose">
-          <textarea class="field reply-input" rows="2" placeholder="Reply..." data-reply-for="${m.id}"></textarea>
-          <button class="btn small primary reply-send" data-reply-send="${m.id}" type="button">Reply</button>
-        </div>` : "";
+      // The shared ScreenGlass worker stores messages without threaded replies.
+      const replyBox = "";
       const mine = currentUser && !currentUser.isOwner;
       const unreadMark = (currentUser.isOwner && !m.read_by_owner) || (!currentUser.isOwner && !m.read_by_user);
       return `
@@ -226,7 +224,12 @@
   async function loadMe() {
     try {
       const d = await api("/api/me");
-      currentUser = d.user || null;
+      const user = d.user || null;
+      if (user) {
+        const owner = String(d.owner || "mreclick").toLowerCase();
+        user.isOwner = user.role === "owner" || String(user.login || "").toLowerCase() === owner;
+      }
+      currentUser = user;
     } catch (_) { currentUser = null; }
     renderAuth(); renderContact();
   }
@@ -234,7 +237,18 @@
     if (!currentUser) { inboxData = []; renderInbox(); return; }
     try {
       const d = await api("/api/messages");
-      inboxData = d.messages || [];
+      const raw = Array.isArray(d.messages) ? d.messages : [];
+      inboxData = raw.map((m) => ({
+        id: m.id,
+        sender_login: (m.from && m.from.login) || m.sender_login || m.login || "",
+        sender_avatar: (m.from && m.from.avatar) || m.sender_avatar || m.avatar || "",
+        subject: m.subject || "",
+        body: m.body || "",
+        created_at: m.createdAt || m.created_at || "",
+        read_by_owner: m.read_by_owner != null ? Boolean(m.read_by_owner) : Boolean(m.read),
+        read_by_user: m.read_by_user != null ? Boolean(m.read_by_user) : Boolean(m.read),
+        replies: Array.isArray(m.replies) ? m.replies : []
+      }));
     } catch (e) { inboxData = []; }
     renderInbox();
   }
@@ -242,11 +256,72 @@
   async function login() {
     if (LOCAL_PREVIEW) { toast("Локальный превью: вход через GitHub работает только на опубликованном сайте/Worker.", "warn"); return; }
     if (!CAN_API) { toast("Sign-in needs the live site backend.", "warn"); return; }
-    try {
-      const d = await api("/api/auth/github/start", { method: "POST", body: { next: location.href } });
-      if (d.authUrl) { if (d.token) setToken(d.token); location.href = d.authUrl; }
-      else if (d.token) { setToken(d.token); await loadMe(); await loadInbox(); toast("Signed in (local demo).", "ok"); }
-    } catch (e) { toast(e.message || "Sign-in failed.", "err"); }
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    const clientState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    const tokenBefore = getToken();
+    let popup = null;
+    try { popup = window.open(OAUTH_RETURN, "sg_oauth", "width=760,height=820"); } catch (_) { popup = null; }
+    if (!popup) { toast("Allow pop-ups to sign in with GitHub.", "warn"); return; }
+    let navigated = false;
+    let done = false;
+    const started = Date.now();
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      try { popup.close(); } catch (_) {}
+      loadMe().then(loadInbox).then(() => toast("Signed in.", "ok")).catch(() => {});
+    };
+    const timer = setInterval(() => {
+      if (done) return;
+      if (!popup || popup.closed) { done = true; clearInterval(timer); return; }
+      if (Date.now() - started > 180000) {
+        done = true; clearInterval(timer);
+        try { popup.close(); } catch (_) {}
+        toast("Sign-in timed out, try again.", "err");
+        return;
+      }
+      // Seed the ScreenGlass page's OAuth state in the popup's sessionStorage,
+      // then send it through the worker's existing /api/auth/github route.
+      try {
+        if (!navigated && popup.location.origin === location.origin && popup.location.pathname.startsWith("/ScreenGlass") && popup.document.readyState === "complete") {
+          popup.sessionStorage.setItem("sg_oauth_state", clientState);
+          navigated = true;
+          popup.location.href = `${API_BASE}/api/auth/github?return_to=${encodeURIComponent(OAUTH_RETURN)}&state=${encodeURIComponent(clientState)}`;
+          return;
+        }
+      } catch (_) { /* popup is on the worker/GitHub origin */ }
+      // Worker callback returns to ScreenGlass with auth=ok/error in the URL,
+      // and ScreenGlass also saves the token in shared localStorage (same origin).
+      try {
+        if (popup.location.origin === location.origin) {
+          const pu = new URL(popup.location.href);
+          const auth = pu.searchParams.get("auth");
+          if (auth === "error") {
+            const reason = pu.searchParams.get("reason") || "try again";
+            done = true; clearInterval(timer);
+            try { popup.close(); } catch (_) {}
+            toast("Sign-in failed: " + reason, "err");
+            return;
+          }
+          if (auth === "ok") {
+            const token = pu.searchParams.get("token") || "";
+            const returnedState = pu.searchParams.get("state") || "";
+            if (!token || returnedState !== clientState) {
+              done = true; clearInterval(timer);
+              try { popup.close(); } catch (_) {}
+              toast("Sign-in failed: state verification failed, try again.", "err");
+              return;
+            }
+            setToken(token);
+            finish();
+            return;
+          }
+        }
+      } catch (_) { /* popup is on the worker/GitHub origin */ }
+      const tokenNow = getToken();
+      if (navigated && tokenNow && tokenNow !== tokenBefore) finish();
+    }, 150);
   }
   async function logout() {
     try { await api("/api/auth/logout", { method: "POST" }); } catch (_) {}
@@ -270,19 +345,25 @@
   $("btn-send").addEventListener("click", sendMessage);
   $("btn-inbox-refresh").addEventListener("click", () => loadInbox().then(() => toast("Refreshed.", "ok")).catch(()=>{}));
   $("btn-mark-read").addEventListener("click", async () => {
-    try { await api("/api/messages/read-all", { method: "POST" }); await loadInbox(); } catch (_) {}
+    try { await api("/api/messages/read", { method: "POST", body: {} }); await loadInbox(); toast("Inbox marked as read.", "ok"); } catch (e) { toast(e.message || "Failed to mark read.", "err"); }
   });
   const msgBody = $("msg-body");
   msgBody.addEventListener("input", () => { $("char-count").textContent = `${msgBody.value.length} / 4000`; });
 
-  // Handle auth redirect token (?sg_token=...)
+  // Handle auth redirect token (?sg_token=... or ScreenGlass ?auth=ok&token=...)
   (function handleAuthReturn() {
     try {
       const url = new URL(location.href);
-      const token = url.searchParams.get("sg_token");
-      const authErr = url.searchParams.get("sg_auth_error");
-      if (token) { setToken(token); url.searchParams.delete("sg_token"); url.searchParams.delete("sg_auth_error"); history.replaceState(null, "", url.toString()); }
-      if (authErr) { toast("Sign-in failed: " + authErr, "err"); url.searchParams.delete("sg_auth_error"); history.replaceState(null, "", url.toString()); }
+      let token = url.searchParams.get("sg_token") || "";
+      let authErr = url.searchParams.get("sg_auth_error") || "";
+      if (url.searchParams.get("auth") === "ok") token = token || url.searchParams.get("token") || "";
+      if (url.searchParams.get("auth") === "error") authErr = authErr || url.searchParams.get("reason") || "try again";
+      if (token) { setToken(token); }
+      if (authErr) { toast("Sign-in failed: " + authErr, "err"); }
+      if (token || authErr) {
+        ["sg_token", "sg_auth_error", "auth", "token", "state", "reason"].forEach((key) => url.searchParams.delete(key));
+        history.replaceState(null, "", url.toString());
+      }
     } catch (_) {}
   })();
 

@@ -253,65 +253,17 @@
     renderInbox();
   }
 
-  async function login() {
+  function login() {
     if (LOCAL_PREVIEW) { toast("Локальный превью: вход через GitHub работает только на опубликованном сайте/Worker.", "warn"); return; }
     if (!CAN_API) { toast("Sign-in needs the live site backend.", "warn"); return; }
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     const clientState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-    const tokenBefore = getToken();
-    // Same-origin relay stores the OAuth state for ScreenGlass (shared origin),
-    // then immediately sends the popup to the worker's GitHub OAuth endpoint.
-    const relay = new URL("oauth-relay.html", location.href);
-    relay.searchParams.set("state", clientState);
-    relay.searchParams.set("api", API_BASE);
-    relay.searchParams.set("return", OAUTH_RETURN);
-    let popup = null;
-    try { popup = window.open(relay.href, "sg_oauth", "width=760,height=820"); } catch (_) { popup = null; }
-    if (!popup) { toast("Allow pop-ups to sign in with GitHub.", "warn"); return; }
-    let done = false;
-    const started = Date.now();
-    const finish = () => {
-      if (done) return;
-      done = true;
-      clearInterval(timer);
-      try { popup.close(); } catch (_) {}
-      loadMe().then(loadInbox).then(() => toast("Signed in.", "ok")).catch(() => {});
-    };
-    const fail = (message) => {
-      if (done) return;
-      done = true;
-      clearInterval(timer);
-      try { popup.close(); } catch (_) {}
-      toast("Sign-in failed: " + message, "err");
-    };
-    const timer = setInterval(() => {
-      if (done) return;
-      if (!popup || popup.closed) { done = true; clearInterval(timer); return; }
-      if (Date.now() - started > 180000) { fail("timed out, try again"); return; }
-      try {
-        if (popup.location.origin === location.origin) {
-          const pu = new URL(popup.location.href);
-          const auth = pu.searchParams.get("auth");
-          if (auth === "error") {
-            fail(pu.searchParams.get("reason") || "try again");
-            return;
-          }
-          if (auth === "ok") {
-            const token = pu.searchParams.get("token") || "";
-            const returnedState = pu.searchParams.get("state") || "";
-            if (!token || returnedState !== clientState) {
-              fail("state verification failed, try again");
-              return;
-            }
-            setToken(token);
-            finish();
-            return;
-          }
-        }
-      } catch (_) { /* popup is on the worker/GitHub origin */ }
-      const tokenNow = getToken();
-      if (tokenNow && tokenNow !== tokenBefore) finish();
-    }, 150);
+    try {
+      sessionStorage.setItem("sg_oauth_state", clientState);
+      sessionStorage.setItem("sg_return_to", location.origin + location.pathname + "#contact");
+    } catch (_) {}
+    // Same-tab redirect: worker forwards to GitHub, then ScreenGlass returns here after saving the token.
+    window.location.href = `${API_BASE}/api/auth/github?return_to=${encodeURIComponent(OAUTH_RETURN)}&state=${encodeURIComponent(clientState)}`;
   }
   async function logout() {
     try { await api("/api/auth/logout", { method: "POST" }); } catch (_) {}
@@ -346,11 +298,13 @@
       const url = new URL(location.href);
       let token = url.searchParams.get("sg_token") || "";
       let authErr = url.searchParams.get("sg_auth_error") || "";
-      if (url.searchParams.get("auth") === "ok") token = token || url.searchParams.get("token") || "";
-      if (url.searchParams.get("auth") === "error") authErr = authErr || url.searchParams.get("reason") || "try again";
+      const authResult = url.searchParams.get("auth") || "";
+      if (authResult === "ok") token = token || url.searchParams.get("token") || "";
+      if (authResult === "error") authErr = authErr || url.searchParams.get("reason") || "try again";
       if (token) { setToken(token); }
       if (authErr) { toast("Sign-in failed: " + authErr, "err"); }
-      if (token || authErr) {
+      else if (authResult === "ok") { toast("Signed in.", "ok"); }
+      if (token || authErr || authResult) {
         ["sg_token", "sg_auth_error", "auth", "token", "state", "reason"].forEach((key) => url.searchParams.delete(key));
         history.replaceState(null, "", url.toString());
       }

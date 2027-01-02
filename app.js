@@ -259,10 +259,15 @@
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     const clientState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     const tokenBefore = getToken();
+    // Same-origin relay stores the OAuth state for ScreenGlass (shared origin),
+    // then immediately sends the popup to the worker's GitHub OAuth endpoint.
+    const relay = new URL("oauth-relay.html", location.href);
+    relay.searchParams.set("state", clientState);
+    relay.searchParams.set("api", API_BASE);
+    relay.searchParams.set("return", OAUTH_RETURN);
     let popup = null;
-    try { popup = window.open(OAUTH_RETURN, "sg_oauth", "width=760,height=820"); } catch (_) { popup = null; }
+    try { popup = window.open(relay.href, "sg_oauth", "width=760,height=820"); } catch (_) { popup = null; }
     if (!popup) { toast("Allow pop-ups to sign in with GitHub.", "warn"); return; }
-    let navigated = false;
     let done = false;
     const started = Date.now();
     const finish = () => {
@@ -272,45 +277,30 @@
       try { popup.close(); } catch (_) {}
       loadMe().then(loadInbox).then(() => toast("Signed in.", "ok")).catch(() => {});
     };
+    const fail = (message) => {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      try { popup.close(); } catch (_) {}
+      toast("Sign-in failed: " + message, "err");
+    };
     const timer = setInterval(() => {
       if (done) return;
       if (!popup || popup.closed) { done = true; clearInterval(timer); return; }
-      if (Date.now() - started > 180000) {
-        done = true; clearInterval(timer);
-        try { popup.close(); } catch (_) {}
-        toast("Sign-in timed out, try again.", "err");
-        return;
-      }
-      // Seed the ScreenGlass page's OAuth state in the popup's sessionStorage,
-      // then send it through the worker's existing /api/auth/github route.
-      try {
-        if (!navigated && popup.location.origin === location.origin && popup.location.pathname.startsWith("/ScreenGlass") && popup.document.readyState === "complete") {
-          popup.sessionStorage.setItem("sg_oauth_state", clientState);
-          navigated = true;
-          popup.location.href = `${API_BASE}/api/auth/github?return_to=${encodeURIComponent(OAUTH_RETURN)}&state=${encodeURIComponent(clientState)}`;
-          return;
-        }
-      } catch (_) { /* popup is on the worker/GitHub origin */ }
-      // Worker callback returns to ScreenGlass with auth=ok/error in the URL,
-      // and ScreenGlass also saves the token in shared localStorage (same origin).
+      if (Date.now() - started > 180000) { fail("timed out, try again"); return; }
       try {
         if (popup.location.origin === location.origin) {
           const pu = new URL(popup.location.href);
           const auth = pu.searchParams.get("auth");
           if (auth === "error") {
-            const reason = pu.searchParams.get("reason") || "try again";
-            done = true; clearInterval(timer);
-            try { popup.close(); } catch (_) {}
-            toast("Sign-in failed: " + reason, "err");
+            fail(pu.searchParams.get("reason") || "try again");
             return;
           }
           if (auth === "ok") {
             const token = pu.searchParams.get("token") || "";
             const returnedState = pu.searchParams.get("state") || "";
             if (!token || returnedState !== clientState) {
-              done = true; clearInterval(timer);
-              try { popup.close(); } catch (_) {}
-              toast("Sign-in failed: state verification failed, try again.", "err");
+              fail("state verification failed, try again");
               return;
             }
             setToken(token);
@@ -320,7 +310,7 @@
         }
       } catch (_) { /* popup is on the worker/GitHub origin */ }
       const tokenNow = getToken();
-      if (navigated && tokenNow && tokenNow !== tokenBefore) finish();
+      if (tokenNow && tokenNow !== tokenBefore) finish();
     }, 150);
   }
   async function logout() {
